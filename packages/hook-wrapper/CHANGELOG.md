@@ -3,6 +3,21 @@
 <details>
 <summary>
 
+## **[1.2.0] - 29/11/2026** => _21:04_
+
+</summary>
+
+- Add `react` as a peer dependency so consumers explicitly install a compatible React
+  version
+- <u>Test coverage **_100%_**</u>
+
+</details>
+
+<br/>
+
+<details>
+<summary>
+
 ## **[1.1.0] - 29/11/2026** => _20:51_
 
 </summary>

@@ -36,6 +36,8 @@ npm install @bemedev/hook-wrapper
 yarn add @bemedev/hook-wrapper
 ```
 
+`react` is a peer dependency and is not bundled: your application must provide it.
+
 <br/>
 
 ## Usage Example

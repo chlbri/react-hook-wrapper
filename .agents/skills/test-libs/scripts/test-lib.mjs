@@ -435,7 +435,10 @@ for (const entry of entries) {
 
   if (entry.hasImport) {
     try {
-      const module = await import(spec);
+      const importOptions = entry.importTarget?.endsWith('.json')
+        ? { with: { type: 'json' } }
+        : undefined;
+      const module = await import(spec, importOptions);
       results.push({ subpath: entry.subpath, kind: 'import', ok: true, exports: Object.keys(module).length });
     } catch (error) {
       results.push({ subpath: entry.subpath, kind: 'import', ok: false, code: error.code ?? '', message: String(error.message ?? error) });

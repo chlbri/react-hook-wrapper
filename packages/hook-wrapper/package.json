@@ -1,6 +1,6 @@
 {
   "name": "@bemedev/hook-wrapper",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Wrapper of hooks to render them in a component without recreating them.",
   "type": "module",
   "main": "lib/index.js",
@@ -62,6 +62,9 @@
     "pretest": "vp run pack",
     "publish:first": "vp run pretest && pnpm publish --access public --no-git-checks",
     "rm:lib": "vp dlx rimraf ./lib"
+  },
+  "peerDependencies": {
+    "react": "catalog:"
   },
   "devDependencies": {
     "@bemedev/dev-utils": "catalog:",
