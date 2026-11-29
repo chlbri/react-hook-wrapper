@@ -1,0 +1,9 @@
+{
+  "buildCommand": "vp run -r pack",
+  "packages": [
+    {
+      "name": "@bemedev/hook-wrapper",
+      "dir": "packages/hook-wrapper"
+    }
+  ]
+}

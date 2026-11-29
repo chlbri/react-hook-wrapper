@@ -49,8 +49,8 @@ export const Route = createFileRoute('/wrapped')({
               </p>
 
               <div className='space-y-4'>
-                <CounterWrapper step={10} render={Counter} />
-                <CounterWrapper step={5} render={Counter} />
+                <CounterWrapper step={10} children={Counter} />
+                <CounterWrapper step={5} children={Counter} />
               </div>
             </div>
           </section>
@@ -66,7 +66,7 @@ export const Route = createFileRoute('/wrapped')({
                 width sub-tree, avoiding full-page paint overhead.
               </p>
 
-              <WindowWidthWrapper render={WindowWidth} />
+              <WindowWidthWrapper>{WindowWidth}</WindowWidthWrapper>
             </div>
           </section>
         </div>

@@ -28,7 +28,7 @@ describe('TESTS', () => {
       return (
         <CounterWrapper
           step={2}
-          render={({ count, inc }) => {
+          children={({ count, inc }) => {
             childRenders.count += 1;
             return (
               <div>
@@ -114,7 +114,7 @@ describe('TESTS', () => {
     test('#03 => render the wrapped hook', () => {
       render(
         <CounterWrapper
-          render={({ count }) => <span data-testid='count'>{count}</span>}
+          children={({ count }) => <span data-testid='count'>{count}</span>}
         />,
       );
     });

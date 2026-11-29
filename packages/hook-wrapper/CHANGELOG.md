@@ -3,6 +3,29 @@
 <details>
 <summary>
 
+## **[1.1.0] - 29/11/2026** => _20:51_
+
+</summary>
+
+- **Breaking**: rename the wrapped component render prop from `render` to `children`
+- **Breaking**: export the shared types only from the `./types` subpath
+- Add `Wrapper` component and `WrapperComponentProps` type, exported from the root
+  and the `./component` subpath
+- Add `./types` and `./component` export subpaths
+- Add JSDoc documentation for all exported types, the `wrap` helper and the `Wrapper`
+  component
+- Migrate the build to `vite-plus` with a single `vite.config.ts`
+- Move the tests to the dedicated `packages/__tests__/project1` workspace project
+- Update devDependencies and switch them to the workspace catalog
+- <u>Test coverage **_100%_**</u>
+
+</details>
+
+<br/>
+
+<details>
+<summary>
+
 ## **[0.4.0] - 02/08/2026** => _03:15_
 
 </summary>

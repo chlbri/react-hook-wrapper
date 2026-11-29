@@ -17,8 +17,8 @@ that:
 
 1. Calls the hook internally.
 2. Accepts hook arguments as props.
-3. Exposes a `render` prop to display the UI, localizing hook rerenders to the render
-   callback rather than triggering a parent-level update.
+3. Exposes a `children` render function to display the UI, localizing hook rerenders
+   to the render callback rather than triggering a parent-level update.
 
 <br/>
 
@@ -67,15 +67,14 @@ export const Demo = () => {
     <div>
       <h3>Parent Component (No Rerenders on Hook Change)</h3>
 
-      <CounterWrapper
-        step={5}
-        render={({ count, inc }) => (
+      <CounterWrapper step={5}>
+        {({ count, inc }) => (
           <div>
             <p>Count: {count}</p>
             <button onClick={inc}>Increment by 5</button>
           </div>
         )}
-      />
+      </CounterWrapper>
     </div>
   );
 };
@@ -99,8 +98,35 @@ Wraps a custom hook and returns a component that renders it (`useHook` is an ali
 A React component that accepts:
 
 - Props matching the arguments of the wrapped hook.
-- A `render` function prop that receives the hook's return value and returns a React
-  element.
+- A `children` render function that receives the hook's return value and returns a
+  React element.
+
+### `Wrapper`
+
+Component that calls a parameterless hook and renders its return value through the
+`children` render function. Use it directly instead of calling `wrap` when the hook
+takes no argument.
+
+```tsx
+import { Wrapper } from '@bemedev/hook-wrapper';
+import { useCounter } from './useCounter';
+
+export const Demo = () => (
+  <Wrapper hook={useCounter}>{({ count }) => <span>{count}</span>}</Wrapper>
+);
+```
+
+`Wrapper` and its `WrapperComponentProps` type are exported from the root and from
+the `@bemedev/hook-wrapper/component` subpath.
+
+### Types
+
+The shared types (`Hook`, `EmptyHook`, `WrapperProps`, `EmptyObject`) are exported
+from the `@bemedev/hook-wrapper/types` subpath.
+
+```typescript
+import type { Hook, WrapperProps } from '@bemedev/hook-wrapper/types';
+```
 
 ### `wrap.noParams(hook, render)`
 
