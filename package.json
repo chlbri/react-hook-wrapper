@@ -1,7 +1,7 @@
 {
   "name": "@bemedev/new-package-monorepo",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Monorepo workspace root",
   "author": {
     "email": "bri_lvi@icloud.com",
@@ -69,5 +69,5 @@
     "vite-plus": "catalog:",
     "vitest": "catalog:"
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.25.1"
 }
